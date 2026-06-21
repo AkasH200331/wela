@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Lock Box - Watch Unlocked Video</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); min-height: 100vh; }
+.glass { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(148, 163, 184, 0.1); }
+.btn-gradient { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); transition: all 0.3s ease; }
+.btn-gradient:hover:not(:disabled) { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4); }
+.btn-gradient:disabled { opacity: 0.5; cursor: not-allowed; }
+.ad-btn { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); transition: all 0.3s ease; }
+.ad-btn:hover:not(:disabled) { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4); }
+.ad-btn:disabled { background: #16a34a; cursor: not-allowed; }
+.pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity:.7; } }
+.progress-bar { transition: width 0.5s ease; }
+    #videoModal { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    video { outline: none; }
+    video::-webkit-media-controls-enclosure { border-radius: 12px; }
+.banner-container { margin: 6px 0; display: flex; justify-content: center; min-height: 50px; }
+    
+.right-side-ad {
+        position: fixed;
+        right: 10px;
+        top: 20px;
+        width: 300px;
+        max-width: calc(50vw - 350px);
+        z-index: 40;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+    }
+    
+.right-side-ad:hover {
+        transform: translateX(-5px);
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    }
+    
+.right-side-ad img {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid rgba(59, 130, 246, 0.3);
+    }
+    
+.left-side-ads {
+        position: fixed;
+        left: 10px;
+        top: 20px;
+        width: 300px;
+        max-width: calc(50vw - 350px);
+        z-index: 40;
+        max-height: 90vh;
+        overflow-y: auto;
+        display: block;
+    }
+    
+.left-ad-item {
+        margin-bottom: 12px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+        background: rgba(30, 41, 59, 0.8);
+    }
+    
+.left-ad-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    }
+    
+.left-side-ads::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+.left-side-ads::-webkit-scrollbar-track {
+        background: rgba(30, 41, 59, 0.5);
+        border-radius: 10px;
+    }
+    
+.left-side-ads::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.5);
+        border-radius: 10px;
+    }
+    
+    @media (max-width: 1024px) {
+.right-side-ad,.left-side-ads {
+            display: none;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        #adButtons {
+            grid-template-columns: 1fr!important;
+        }
+.glass {
+            border-radius: 1.5rem;
+        }
+    }
+    
+    @media (max-width: 640px) {
+        body {
+            padding: 0.5rem;
+        }
+.glass {
+            border-radius: 1rem;
+        }
+        h1 {
+            font-size: 1.75rem!important;
+        }
+    }
+</style>
+   <meta name="monetag" content="c5eb4160bfa92ba35af5f80545b8cd6e">
+</head>
+<body class="text-slate-100 flex items-center justify-center p-2 sm:p-4">
+    
+    <!-- වම් පැත්තේ Fixed Ads - Native Banner Zone 250674 + Monetag 160x300 -->
+    <div class="left-side-ads">
+        <div class="left-ad-item"><div id="native-zone-250674-1"></div></div>
+        <div class="left-ad-item">
+            <div id="container-4de1a8f7a50b3b035ac668e71130bf1b"></div>
+        </div>
+        <div class="left-ad-item"><div id="native-zone-250674-2"></div></div>
+        <div class="left-ad-item"><div id="native-zone-250674-3"></div></div>
+    </div>
+    
+    <!-- දකුණු පැත්තේ Fixed Ad -->
+    <div class="right-side-ad" onclick="window.open('https://assistedtogether.com/kjy472nsw?key=2e54d9c1586282d4217a22072c32820e', '_blank')">
+        <img src="image_3e7b98.png" alt="Advertisement">
+    </div>
+
+    <div class="w-full max-w-2xl mx-auto">
+        
+        <!-- Banner 1 - Social Bar Zone 250675 -->
+        <div class="banner-container"><div id="social-bar-250675-1"></div></div>
+        <!-- Banner 2 - Monetag 4412dd -->
+        <div class="banner-container"><div id="container-4412dd429ac052637d0b14a28e010588"></div></div>
+        <!-- Banner 3 - Native Banner Zone 250674 -->
+        <div class="banner-container"><div id="native-zone-250674-4"></div></div>
+        
+        <div class="glass rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- Banner 4 - Social Bar -->
+            <div class="banner-container"><div id="social-bar-250675-2"></div></div>
+            
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 sm:p-6 md:p-8 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-black opacity-10"></div>
+                <div class="relative z-10">
+                    <div class="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-xl sm:rounded-2xl mb-3 sm:mb-4 backdrop-blur-sm">
+                        <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2">Video Lock Box</h1>
+                    <p class="text-blue-100 text-xs sm:text-sm md:text-base">වීඩියෝව නැරඹීමට පහත පියවර සම්පූර්ණ කරන්න</p>
+                </div>
+            </div>
+
+            <!-- Banner 5 - Monetag 4412dd -->
+            <div class="banner-container"><div id="container-4412dd429ac052637d0b14a28e010588"></div></div>
+            <!-- Banner 6 - Native Banner -->
+            <div class="banner-container"><div id="native-zone-250674-5"></div></div>
+
+            <div class="p-4 sm:p-6 md:p-8">
+                
+                <!-- Banner 7 - Social Bar -->
+                <div class="banner-container"><div id="social-bar-250675-3"></div></div>
+                
+                <div id="statusBox" class="mb-4 sm:mb-6 p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-800/50 border-slate-700/50">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <div id="statusIcon" class="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-amber-500/20 flex items-center justify-center">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 id="statusTitle" class="text-base sm:text-lg font-semibold text-white mb-1">Video Locked</h3>
+                            <p id="statusText" class="text-slate-400 text-xs sm:text-sm">වීඩියෝව Unlock කිරීමට Ad 2ක් click කරන්න</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner 8 - Native Banner -->
+                <div class="banner-container"><div id="native-zone-250674-6"></div></div>
+
+                <div id="progressContainer" class="mb-4 sm:mb-6">
+                    <div class="flex justify-between text-xs text-slate-400 mb-2">
+                        <span>Unlock Progress</span>
+                        <span id="progressText">0/2 Ads</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Banner 9 - Social Bar -->
+                <div class="banner-container"><div id="social-bar-250675-4"></div></div>
+
+                <div id="adButtons" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
+                    <button onclick="clickAd(1)" id="adBtn1" class="ad-btn text-white font-semibold py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        <span>Advertisement 1</span>
+                    </button>
+                    <button onclick="clickAd(2)" id="adBtn2" class="ad-btn text-white font-semibold py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        <span>Advertisement 2</span>
+                    </button>
+                </div>
+
+                <!-- Banner 10 - Monetag 4412dd -->
+                <div class="banner-container"><div id="container-4412dd429ac052637d0b14a28e010588"></div></div>
+                <!-- Banner 11 - Native Banner -->
+                <div class="banner-container"><div id="native-zone-250674-7"></div></div>
+
+                <button onclick="watchVideo()" id="watchBtn" disabled class="btn-gradient w-full text-white font-bold py-4 sm:py-5 px-4 sm:px-6 rounded-lg sm:rounded-xl shadow-lg flex items-center justify-center gap-2 sm:gap-3 text-base sm:text-lg">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span>Watch Video</span>
+                </button>
+
+                <!-- Banner 12 - Social Bar -->
+                <div class="banner-container"><div id="social-bar-250675-5"></div></div>
+                <!-- Banner 13 - Native Banner -->
+                <div class="banner-container"><div id="native-zone-250674-8"></div></div>
+
+                <div class="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg sm:rounded-xl">
+                    <div class="flex gap-2 sm:gap-3">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-xs text-blue-300 leading-relaxed">
+                             කරුණාකර Ad 2ක් click කරන්න. Click කරාම auto unlock වෙනවා.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Banner 14 - Social Bar -->
+                <div class="banner-container"><div id="social-bar-250675-6"></div></div>
+            </div>
+
+            <!-- Banner 15 - Native Banner -->
+            <div class="banner-container"><div id="native-zone-250674-9"></div></div>
+
+            <div class="bg-slate-900/50 px-4 sm:px-6 md:px-8 py-3 sm:py-4 border-t border-slate-700/50">
+                <p class="text-center text-slate-500 text-xs">
+                    © 2024 Video Lock Box. All rights reserved.
+                </p>
+            </div>
+
+            <!-- Banner 16 - Social Bar -->
+            <div class="banner-container"><div id="social-bar-250675-7"></div></div>
+        </div>
+
+        <!-- Banner 17 - Native Banner -->
+        <div class="banner-container"><div id="native-zone-250674-10"></div></div>
+        <!-- Banner 18 - Social Bar -->
+        <div class="banner-container"><div id="social-bar-250675-8"></div></div>
+    </div>
+
+    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-2 sm:p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="relative w-full max-w-5xl bg-slate-900 rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <button onclick="closeVideoModal()" class="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-all duration-200 backdrop-blur-sm">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <video id="videoPlayer" class="w-full h-auto max-h-" controls controlsList="nodownload" oncontextmenu="return false" preload="metadata">
+                <source src="myvideo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+<script>
+    const adLinks = [
+        "https://assistedtogether.com/ckph3wyh3a?key=e90926cec793baaf35652b5d19591a0a",
+        "https://assistedtogether.com/x7ua4w71?key=8e716006d2d4d0acdf7cb3f5b932f435"
+    ];
+    
+    let adsClicked = [false, false];
+    let isUnlocked = false;
+    let popunderTriggered = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const stored = localStorage.getItem('videoLockBoxState');
+        if (stored) {
+            const state = JSON.parse(stored);
+            adsClicked = state.adsClicked || [false, false];
+            isUnlocked = state.isUnlocked || false;
+            updateUI();
+        }
+        
+        // Popunder - CPM $2-$8
+        setTimeout(() => {
+            if (!popunderTriggered) {
+                window.open('https://assistedtogether.com/ckph3wyh3a?key=e90926cec793baaf35652b5d19591a0a', '_blank');
+                popunderTriggered = true;
+            }
+        }, 2000);
+    });
+
+    function saveState() {
+        localStorage.setItem('videoLockBoxState', JSON.stringify({
+            adsClicked: adsClicked,
+            isUnlocked: isUnlocked
+        }));
+    }
+
+    function clickAd(adNum) {
+        if (isUnlocked) return;
+        const adIndex = adNum - 1;
+        if (adsClicked[adIndex]) return;
+        window.open(adLinks[adIndex], '_blank');
+        adsClicked[adIndex] = true;
+        saveState();
+        updateUI();
+    }
+
+    function updateUI() {
+        const clickedCount = adsClicked.filter(Boolean).length;
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const statusBox = document.getElementById('statusBox');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusTitle = document.getElementById('statusTitle');
+        const statusText = document.getElementById('statusText');
+        const watchBtn = document.getElementById('watchBtn');
+        const adBtn1 = document.getElementById('adBtn1');
+        const adBtn2 = document.getElementById('adBtn2');
+
+        progressBar.style.width = (clickedCount / 2 * 100) + '%';
+        progressText.textContent = clickedCount + '/2 Ads';
+
+        if (adsClicked[0]) {
+            adBtn1.innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Completed ✓</span>';
+            adBtn1.disabled = true;
+            adBtn1.classList.remove('ad-btn');
+            adBtn1.classList.add('bg-green-600', 'cursor-not-allowed');
+        }
+        if (adsClicked[1]) {
+            adBtn2.innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Completed ✓</span>';
+            adBtn2.disabled = true;
+            adBtn2.classList.remove('ad-btn');
+            adBtn2.classList.add('bg-green-600', 'cursor-not-allowed');
+        }
+
+        if (clickedCount === 2) {
+            isUnlocked = true;
+            saveState();
+            statusBox.classList.remove('bg-slate-800/50', 'border-slate-700/50');
+            statusBox.classList.add('bg-green-500/10', 'border-green-500/20');
+            statusIcon.classList.remove('bg-amber-500/20');
+            statusIcon.classList.add('bg-green-500/20');
+            statusIcon.innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            statusTitle.textContent = 'Video Unlocked!';
+            statusTitle.classList.remove('text-white');
+            statusTitle.classList.add('text-green-400');
+            statusText.textContent = 'Video unlocked! Click to watch';
+            statusText.classList.remove('text-slate-400');
+            statusText.classList.add('text-green-300');
+            watchBtn.disabled = false;
+            watchBtn.innerHTML = '<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Watch Video - Unlocked!</span>';
+        }
+    }
+
+    function watchVideo() {
+        if (!isUnlocked) return;
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('videoPlayer');
+        modal.classList.remove('hidden');
+        video.play().catch(err => { console.log('Video autoplay prevented:', err); });
+    }
+
+    function closeVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('videoPlayer');
+        video.pause();
+        video.currentTime = 0;
+        modal.classList.add('hidden');
+    }
+
+    function closeModalOnBackdrop(event) {
+        if (event.target.id === 'videoModal') { closeVideoModal(); }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('videoModal');
+            if (!modal.classList.contains('hidden')) {
+                e.preventDefault();
+                closeVideoModal();
+            }
+        }
+    });
+</script>
+
+<!-- Service Worker Registration -->
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+.then((registration) => {
+                    console.log('Service Worker registered:', registration.scope);
+                })
+.catch((error) => {
+                    console.log('Service Worker registration failed:', error);
+                });
+        });
+    }
+</script>
+
+<!-- High CPM Ad Scripts -->
+
+<!-- TrafficStars Push SDK - CPM $5-$15 -->
+<script type="text/javascript" src="//cdn.tsyndicate.com/sdk/v1/p.js" data-ts-spot="ac15cdbc4f104864872fe6467547b367" data-ts-extid="{extid}" async defer></script>
+
+<!-- Social Bar Zone 250675 - CPM $4-$12 -->
+<script src="https://quge5.com/88/tag.min.js" data-zone="250675" async data-cfasync="false"></script>
+
+<!-- Vignette Zone 11178183 - CPM $3-$10 -->
+<script>(function(s){s.dataset.zone='11178183',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<!-- Vignette Zone 11178182 - CPM $3-$10 -->
+<script>(function(s){s.dataset.zone='11178182',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<!-- Vignette Zone 11178182 Duplicate -->
+<script>(function(s){s.dataset.zone='11178182',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<!-- Native Banner Zone 250674 - CPM $1-$5 -->
+<script src="https://quge5.com/88/tag.min.js" data-zone="250674" async data-cfasync="false"></script>
+
+<!-- Monetag 4412dd Banner -->
+<script async="async" data-cfasync="false" src="https://assistedtogether.com/4412dd429ac052637d0b14a28e010588/invoke.js"></script>
+
+<!-- Monetag 160x300 Banner -->
+<script>
+  atOptions = {
+    'key' : '4de1a8f7a50b3b035ac668e71130bf1b',
+    'format' : 'iframe',
+    'height' : 300,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script src="https://assistedtogether.com/4de1a8f7a50b3b035ac668e71130bf1b/invoke.js"></script>
+
+<!-- Monetag Script 1 -->
+<script src="https://assistedtogether.com/da/46/28/da46283571c7c569d6c4e457c6a432d1.js"></script>
+
+<!-- Monetag Script 2 -->
+<script src="https://assistedtogether.com/20/0c/a4/200ca493ec4a6318e0f98ccfe85b21b8.js"></script>
+
+<!-- Popunder Ad Script - CPM $2-$8 -->
+<script>
+(function() {
+    var popunderUrl = 'https://assistedtogether.com/ckph3wyh3a?key=e90926cec793baaf35652b5d19591a0a';
+    var popunderShown = false;
+    function openPopunder() {
+        if (popunderShown) return;
+        popunderShown = true;
+        var popunder = window.open(popunderUrl, '_blank');
+        if (popunder) {
+            popunder.blur();
+            window.focus();
+        }
+    }
+    document.addEventListener('click', function(e) {
+        if (!popunderShown) {
+            openPopunder();
+        }
+    }, { once: true });
+})();
+</script>
+
+</body>
+</html>
